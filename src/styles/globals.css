@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #151B8D;
+  --color-primary-dark: #0B104F;
+  --color-background: #FAF8F3;
+  --color-foreground: #171932;
+  --color-gold: #D4A017;
+  --color-champagne: #F2EBDD;
+  --color-pearl: #F7F5F0;
+  --color-pink: #C2185B;
+  --color-teal: #007F79;
+  --color-purple: #79358C;
+  --color-orange: #E87524;
+  --color-yellow: #E4AE22;
+  --color-textile-blue: #137C9E;
+  --color-muted: #62678B;
+  --color-light-indigo: #E9EAF8;
+
+  --font-cinzel: "Cinzel", Georgia, serif;
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+  --primary: #151B8D;
+  --primary-dark: #0B104F;
+  --background: #FAF8F3;
+  --foreground: #171932;
+  --gold: #D4A017;
+  --champagne: #F2EBDD;
+  --pearl: #F7F5F0;
+  --pink: #C2185B;
+  --teal: #007F79;
+  --purple: #79358C;
+  --orange: #E87524;
+  --yellow: #E4AE22;
+  --textile-blue: #137C9E;
+  --muted: #62678B;
+  --light-indigo: #E9EAF8;
+}
+
+@layer base {
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: #151B8D;
+    color: #FAF8F3;
+  }
+}
+
+/* Responsive editorial typography tokens using clamp() */
+.text-hero-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(3rem, 6.2vw, 7.25rem);
+  line-height: 0.96;
+  font-weight: 500;
+}
+
+.text-section-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.25rem, 4.4vw, 5rem);
+  line-height: 1.04;
+  font-weight: 500;
+}
+
+.text-product-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.text-micro-label {
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(0.6875rem, 0.8vw, 0.8125rem);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 500;
+}
+
+.font-cinzel {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.font-cormorant {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-sans {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Container system matching 1440px max-width & 5%-7% desktop padding */
+.vk-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.125rem, 5.5vw, 5.5rem);
+  padding-right: clamp(1.125rem, 5.5vw, 5.5rem);
+}
+
+/* Subtle editorial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF8F3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(21, 27, 141, 0.28);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(21, 27, 141, 0.5);
+}
+
+/* Magic UI Marquee keyframes */
+@keyframes vk-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap, 2.5rem)));
+  }
+}
+
+.animate-vk-marquee {
+  animation: vk-marquee var(--duration, 38s) linear infinite;
+}
+
+.animate-vk-marquee-reverse {
+  animation: vk-marquee var(--duration, 42s) linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vk-marquee,
+  .animate-vk-marquee-reverse {
+    animation: none !important;
+  }
+}
+
+/* Thin antique gold hairlines */
+.border-gold-hairline {
+  border-color: rgba(212, 160, 23, 0.36);
+}
+
+.border-indigo-hairline {
+  border-color: rgba(21, 27, 141, 0.16);
+}
+
+/* Focus outline accessibility */
+:focus-visible {
+  outline: 2px solid #D4A017;
+  outline-offset: 3px;
+}
